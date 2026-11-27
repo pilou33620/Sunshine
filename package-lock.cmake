@@ -72,10 +72,10 @@ CPMDeclarePackage(libdisplaydevice
 # libvirtualhid
 # renovate: datasource=git-refs depName=LizardByte/libvirtualhid
 # ref=master
-set(LIBVIRTUALHID_COMMIT dd8153df338c6fb399ea4a048fa97b4c536f12a0)
+set(LIBVIRTUALHID_COMMIT e1cac22c51858f81c27ee3a1e59189157386e6b7)
 CPMDeclarePackage(libvirtualhid
         NAME libvirtualhid
-        GIT_REPOSITORY https://github.com/LizardByte/libvirtualhid.git
+        GIT_REPOSITORY https://github.com/pilou33620/libvirtualhid.git
         GIT_TAG ${LIBVIRTUALHID_COMMIT}
         # Windows compiles a source file from this submodule.
         GIT_SUBMODULES third-party/lizardbyte-common
