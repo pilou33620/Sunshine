@@ -19,3 +19,25 @@ jobs:
       publish_release: 'false'
       release_commit: ${{ github.sha }}
       release_version: '0.0.0'
+
+  # Temporary: run the libvirtualhid fork's own unit tests (Intel runners are reliably available).
+  libvirtualhid-tests:
+    name: libvirtualhid tests
+    permissions:
+      contents: read
+    runs-on: macos-15-intel
+    steps:
+      - name: Checkout libvirtualhid fork
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: pilou33620/libvirtualhid
+          ref: claude/quirky-pasteur-6gbj5v
+          submodules: recursive
+
+      - name: Build and test
+        run: |
+          brew install ninja
+          cmake -DBUILD_DOCS=OFF -DBUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Debug -B cmake-build-ci -G Ninja -S .
+          cmake --build cmake-build-ci
+          cd cmake-build-ci/tests
+          ./test_libvirtualhid --gtest_color=yes
