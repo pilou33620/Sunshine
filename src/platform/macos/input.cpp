@@ -17,7 +17,6 @@
 
 // local includes
 #include "src/config.h"
-#include "src/logging.h"
 #include "src/platform/virtualhid_input.h"
 
 namespace platf {
@@ -35,11 +34,6 @@ namespace platf {
 
   platform_caps::caps_t get_capabilities() {
     platform_caps::caps_t caps = 0;
-    // temporary diagnostic (fork testing): keyboard type used to translate key codes on the lock screen
-    if (const auto hid_source = CGEventSourceCreate(kCGEventSourceStateHIDSystemState)) {
-      BOOST_LOG(info) << "macOS HID keyboard type: " << CGEventSourceGetKeyboardType(hid_source);
-      CFRelease(hid_source);
-    }
     const auto runtime = virtualhid::create_runtime();
     if (!runtime) {
       return caps;
